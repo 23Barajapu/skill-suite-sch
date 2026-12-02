@@ -89,7 +89,7 @@ Seluruh **168 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke
 | **11** | **Chrome DevTools MCP** | 8 | Otomasi dan inspeksi browser via Chrome DevTools MCP, audit a11y, LCP, dan memory leak. |
 | **12** | **ARTEMIS Mobile Testing** | 1 | Pengujian otomatis Android, eksplorasi UI lintas aplikasi, Logcat, dan kontrol ADB. |
 
-> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **168 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori; menu pemilihan paket di skrip masih menampilkan angka ringkasan awal 155 pada header default).
+> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **168 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori).
 
 ---
 

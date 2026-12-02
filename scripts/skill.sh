@@ -216,19 +216,19 @@ ${C_CYAN}======================================================${C_RESET}"
 ${C_CYAN}======================================================${C_RESET}"
         echo -e "${C_CYAN} [2/2] PEMILIHAN PAKET SKILL YANG INGIN DIPASANG     ${C_RESET}"
         echo -e "${C_CYAN}======================================================${C_RESET}"
-        echo -e "  ${C_YELLOW}[A] SEMUA 155 Skill (12 Paket Lengkap) [Default]${C_RESET}
+        echo -e "  ${C_YELLOW}[A] SEMUA 168 Skill Unik (12 Paket Lengkap) [Default]${C_RESET}
   ----------------------------------------------------"
-        echo -e "  [ 1] Anti-Slop (6 Skill)
+        echo -e "  [ 1] Anti-Slop (7 Skill)
   [ 2] Caveman & Token Efficiency (26 Skill)
   [ 3] Ponytail (6 Skill)
-  [ 4] Agent Core Engineering (25 Skill)
-  [ 5] Engineering & Productivity (37 Skill)
+  [ 4] Agent Core Engineering (26 Skill)
+  [ 5] Engineering & Productivity (40 Skill)
   [ 6] RTK Specialist (13 Skill)
-  [ 7] REA - Reverse Engineering (5 Skill)
-  [ 8] Apple Design & Motion (14 Skill)
+  [ 7] REA - Reverse Engineering (6 Skill)
+  [ 8] Apple Design & Motion (20 Skill)
   [ 9] Security Audit (1 Skill)
   [10] Superpowers Workflow (15 Skill)
-  [11] Chrome DevTools MCP (7 Skill)
+  [11] Chrome DevTools MCP (8 Skill)
   [12] ARTEMIS Mobile Testing (1 Skill)"
         echo -en "${C_CYAN}Pilih paket [A atau nomor, contoh: 1,8,12] (Tekan Enter untuk Default [A]): ${C_RESET}"
         read -r package_choice || package_choice="A"

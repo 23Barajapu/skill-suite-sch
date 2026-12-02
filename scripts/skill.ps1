@@ -85,7 +85,7 @@ $REMOTE_REPOS = @(
     @{ Name = "artemis";              Url = "https://github.com/18schwarz/artemis-sch.git";              UpstreamUrl = "https://github.com/google/artemis.git";                 SkillPath = "skills" }
 )
 
-# Pemetaan lengkap 155 Skill untuk Sinkronisasi & Backup
+# Pemetaan lengkap 168 Skill Unik untuk Sinkronisasi & Backup
 $SKILL_MAP = @{
     caveman = @{
         upstream_repo        = "https://github.com/JuliusBrussee/caveman.git"
@@ -223,17 +223,17 @@ $SKILL_MAP = @{
 # MULTI-AGENT & PACKAGE DEFINITIONS
 # ==============================================================================
 $SKILL_PACKAGES = @(
-    @{ Id = 1;  Key = "anti-slop";            Name = "Anti-Slop";                  Count = 6;  Desc = "UI Bersih, Aksesibilitas, Anti-AI Writing";      Repos = @("anti-slop") },
+    @{ Id = 1;  Key = "anti-slop";            Name = "Anti-Slop";                  Count = 7;  Desc = "UI Bersih, Aksesibilitas, Pixel & Anti-AI";    Repos = @("anti-slop") },
     @{ Id = 2;  Key = "caveman";              Name = "Caveman & Token Efficiency"; Count = 26; Desc = "Kompresi Konteks, Graphify, Hemat Token";       Repos = @("caveman") },
     @{ Id = 3;  Key = "ponytail";             Name = "Ponytail";                   Count = 6;  Desc = "Koding Pragmatis, Minimalis, Anti-Bloat";        Repos = @("ponytail-bara", "ponytail") },
-    @{ Id = 4;  Key = "agent-skills";         Name = "Agent Core Engineering";     Count = 25; Desc = "API Design, TDD, OWASP, Debugging Sistematis";  Repos = @("agent-skills") },
-    @{ Id = 5;  Key = "engineering-skills";   Name = "Engineering & Productivity"; Count = 37; Desc = "Praktik Rekayasa Matt Pocock, TDD, Refactor";    Repos = @("engineering-skills") },
+    @{ Id = 4;  Key = "agent-skills";         Name = "Agent Core Engineering";     Count = 26; Desc = "API Design, TDD, OWASP, Debugging Sistematis";  Repos = @("agent-skills") },
+    @{ Id = 5;  Key = "engineering-skills";   Name = "Engineering & Productivity"; Count = 40; Desc = "Praktik Rekayasa Matt Pocock, TDD, Refactor";    Repos = @("engineering-skills") },
     @{ Id = 6;  Key = "rtk";                  Name = "RTK Specialist";             Count = 13; Desc = "CLI Token Killer Proxy, Rust TDD";              Repos = @("rtk") },
-    @{ Id = 7;  Key = "rea";                  Name = "REA - Reverse Engineering";  Count = 5;  Desc = "Rekayasa Balik Biner, Native, & Web Runtime";    Repos = @("rea") },
-    @{ Id = 8;  Key = "apple-design";         Name = "Apple Design & Motion";      Count = 14; Desc = "Fisika Fluida, Animasi 60fps, Swift Modern";     Repos = @("apple-design") },
+    @{ Id = 7;  Key = "rea";                  Name = "REA - Reverse Engineering";  Count = 6;  Desc = "Rekayasa Balik Biner, Native, & Web Runtime";    Repos = @("rea") },
+    @{ Id = 8;  Key = "apple-design";         Name = "Apple Design & Motion";      Count = 20; Desc = "Fisika Fluida, Animasi 60fps, Swift Modern";     Repos = @("apple-design") },
     @{ Id = 9;  Key = "security-audit-skill"; Name = "Security Audit & Pen-Testing";Count = 1; Desc = "Audit Keamanan OWASP, Inspeksi API";            Repos = @("security-audit-skill") },
     @{ Id = 10; Key = "superpowers";          Name = "Superpowers Workflow";       Count = 15; Desc = "Metodologi Agen, Spec-First, Sub-Agent Paralel"; Repos = @("superpowers") },
-    @{ Id = 11; Key = "chrome-devtools-mcp";   Name = "Chrome DevTools MCP";        Count = 7;  Desc = "Otomasi Browser, Core Web Vitals, Memory Leak";   Repos = @("chrome-devtools-mcp") },
+    @{ Id = 11; Key = "chrome-devtools-mcp";   Name = "Chrome DevTools MCP";        Count = 8;  Desc = "Otomasi Browser, Core Web Vitals, Memory Leak";   Repos = @("chrome-devtools-mcp") },
     @{ Id = 12; Key = "artemis";              Name = "ARTEMIS Mobile Testing";     Count = 1;  Desc = "Otomasi & Pengujian Android ADB Multimodal";     Repos = @("artemis") }
 )
 
@@ -680,7 +680,7 @@ function Run-Install {
         Write-Host "`n======================================================" -ForegroundColor Cyan
         Write-Host " [2/2] PEMILIHAN PAKET SKILL YANG INGIN DIPASANG     " -ForegroundColor Cyan
         Write-Host "======================================================" -ForegroundColor Cyan
-        Write-Host "  [A] SEMUA 155 Skill (12 Paket Lengkap) [Default]`n  ----------------------------------------------------" -ForegroundColor Yellow
+        Write-Host "  [A] SEMUA 168 Skill Unik (12 Paket Lengkap) [Default]`n  ----------------------------------------------------" -ForegroundColor Yellow
         foreach ($pkg in $SKILL_PACKAGES) {
             $num = $pkg.Id.ToString().PadLeft(2)
             Write-Host "  [$num] $($pkg.Name.PadRight(28)) ($($pkg.Count) Skill - $($pkg.Desc))" -ForegroundColor Gray

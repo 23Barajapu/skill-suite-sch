@@ -114,7 +114,7 @@ $SKILL_MAP = @{
         upstream_repo        = "https://github.com/miqdadbadjuber/anti-slop.git"
         upstream_skill_path  = "skills"
         local_skill_prefixes = @("antislop", "antislop-code", "antislop-copywriting",
-                                  "antislop-human", "antislop-layoutmobile", "antislop-ui")
+                                  "antislop-human", "antislop-layoutmobile", "antislop-pixel", "antislop-ui")
         backup_repo          = "https://github.com/18schwarz/antislop-sch.git"
         backup_branch        = "backup-lokal"
     }
@@ -141,7 +141,7 @@ $SKILL_MAP = @{
                                   "writing-shape", "git-guardrails-claude-code", "migrate-to-shoehorn",
                                   "scaffold-exercises", "setup-pre-commit", "grill-me", "grilling",
                                   "handoff", "teach", "to-questionnaire", "wait-what", "writing-for-agents",
-                                  "chief-of-staff", "software-factory")
+                                  "chief-of-staff", "software-factory", "perfect-docs")
         backup_repo          = "https://github.com/18schwarz/engineering-skills-sch.git"
         backup_branch        = "backup-lokal"
     }
@@ -166,7 +166,7 @@ $SKILL_MAP = @{
     'rea' = @{
         upstream_repo        = "https://github.com/morluto/rea.git"
         upstream_skill_path  = ".agents/skills"
-        local_skill_prefixes = @("rea-analysis-optimization", "rea-changelog-update",
+        local_skill_prefixes = @("rea-analysis-optimization", "rea-bug-fix", "rea-changelog-update",
                                   "rea-ci-tests-audit", "rea-tool-design", "reverse-engineer-anything")
         backup_repo          = "https://github.com/18schwarz/rea-sch.git"
         backup_branch        = "backup-lokal"
@@ -178,7 +178,7 @@ $SKILL_MAP = @{
                                   "apple-design", "ask-sonner", "break-ui", "emil-design-eng",
                                   "find-animation-opportunities", "improve-animations", "mobile-native",
                                   "pick-ui-library", "review-animations", "write-swift",
-                                  "ask-emil", "choreograph", "gestures", "learn-taste", "remove-animations")
+                                  "ask-emil", "choreograph", "fix-layout-shift", "gestures", "learn-taste", "remove-animations")
         backup_repo          = "https://github.com/18schwarz/apple-design.git"
         backup_branch        = "backup-lokal"
     }

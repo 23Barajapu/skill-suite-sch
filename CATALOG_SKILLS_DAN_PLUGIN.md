@@ -1,32 +1,32 @@
-# 📚 Katalog Lengkap Skill & Plugin Antigravity
+# Katalog Lengkap Skill & Plugin Antigravity
 
-> Dokumentasi resmi dan panduan referensi seluruh **164+ Skill** dan **2 Plugin Antigravity** yang terpasang secara global di Google Antigravity (`~/.gemini/config/`), Kiro IDE, Claude Code, Cursor, Windsurf, dan VS Code / Cline.
+> Dokumentasi resmi dan panduan referensi seluruh **168 Skill Unik** serta **2 Plugin Antigravity** yang terpasang secara global di Google Antigravity (`~/.gemini/config/`), Kiro IDE, Claude Code, Cursor, Windsurf, dan VS Code / Cline.
 
 ---
 
-## 📑 Daftar Isi
-1. [Arsitektur Customization Antigravity](#-arsitektur-customization-antigravity)
-2. [Plugin Antigravity](#-plugin-antigravity)
+## Daftar Isi
+1. [Arsitektur Customization Antigravity](#arsitektur-customization-antigravity)
+2. [Plugin Antigravity](#plugin-antigravity)
    - [1. RTK Plugin (CLI Proxy & Token Optimizer)](#1-rtk-plugin-cli-proxy--token-optimizer)
    - [2. Superpowers Plugin (Agentic Workflow Methodology)](#2-superpowers-plugin-agentic-workflow-methodology)
-3. [Katalog Skill Berdasarkan Kategori](#-katalog-skill-berdasarkan-kategori)
-   - [Paket 1: Anti-Slop (6 Skill)](#paket-1-anti-slop-6-skill)
+3. [Katalog Skill Berdasarkan Kategori](#katalog-skill-berdasarkan-kategori)
+   - [Paket 1: Anti-Slop (7 Skill)](#paket-1-anti-slop-7-skill)
    - [Paket 2: Caveman, Token Efficiency & Observability (26 Skill)](#paket-2-caveman-token-efficiency--observability-26-skill)
    - [Paket 3: Ponytail (6 Skill)](#paket-3-ponytail-6-skill)
    - [Paket 4: Agent Core Engineering (26 Skill)](#paket-4-agent-core-engineering-26-skill)
-   - [Paket 5: Engineering & Productivity (39 Skill)](#paket-5-engineering--productivity-39-skill)
+   - [Paket 5: Engineering & Productivity (40 Skill)](#paket-5-engineering--productivity-40-skill)
    - [Paket 6: RTK Specialist (13 Skill)](#paket-6-rtk-specialist-13-skill)
-   - [Paket 7: REA - Reverse Engineering Anything (5 Skill)](#paket-7-rea---reverse-engineering-anything-5-skill)
-   - [Paket 8: Apple Design, Motion & UI Polish (19 Skill)](#paket-8-apple-design-motion--ui-polish-19-skill)
+   - [Paket 7: REA - Reverse Engineering Anything (6 Skill)](#paket-7-rea---reverse-engineering-anything-6-skill)
+   - [Paket 8: Apple Design, Motion & UI Polish (20 Skill)](#paket-8-apple-design-motion--ui-polish-20-skill)
    - [Paket 9: Security Audit & Pen-Testing (1 Skill)](#paket-9-security-audit--pen-testing-1-skill)
    - [Paket 10: Superpowers Agentic Workflow (15 Skill)](#paket-10-superpowers-agentic-workflow-15-skill)
    - [Paket 11: Chrome DevTools & Browser Automation (8 Skill)](#paket-11-chrome-devtools--browser-automation-8-skill)
    - [Paket 12: Mobile Automation & Testing - ARTEMIS (1 Skill)](#paket-12-mobile-automation--testing---artemis-1-skill)
-4. [Cara Kerja & Panduan Penggunaan Skill](#-cara-kerja--panduan-penggunaan-skill)
+4. [Cara Kerja & Panduan Penggunaan Skill](#cara-kerja--panduan-penggunaan-skill)
 
 ---
 
-## ⚙️ Arsitektur Customization Antigravity
+## Arsitektur Customization Antigravity
 
 Seluruh skill dan plugin pada dokumen ini dipasang pada direktori konfigurasi global yang bersifat universal bagi setiap pengguna:
 
@@ -47,27 +47,27 @@ Seluruh skill dan plugin pada dokumen ini dipasang pada direktori konfigurasi gl
 
 ---
 
-## 🔌 Plugin Antigravity
+## Plugin Antigravity
 
 ### 1. RTK Plugin (CLI Proxy & Token Optimizer)
 - **Lokasi Direktori**: `~/.gemini/config/plugins/rtk/`
 - **File Konfigurasi**: `plugin.json`, `hooks.json`, `rules/AGENTS.md`
-- **Status Operasional**: ✅ **Aktif Otomatis**
+- **Status Operasional**: **Aktif Otomatis**
 - **Mekanisme**: Setiap pemanggilan tool terminal `run_command` dicegat oleh lifecycle hook `PreToolUse`. Perintah diubah menjadi `rtk <cmd>` secara transparan, memangkas keluaran teks redundan hingga **60% - 90%** guna menghemat kuota konteks model.
 
 ### 2. Superpowers Plugin (Agentic Workflow Methodology)
 - **Lokasi Direktori**: `~/.gemini/config/plugins/superpowers/`
 - **File Konfigurasi**: `plugin.json` (versi 7.0.1)
-- **Status Operasional**: ✅ **Aktif Otomatis**
+- **Status Operasional**: **Aktif Otomatis**
 - **Mekanisme**: Memandu agen menerapkan disiplin rekayasa perangkat lunak modern: brainstorming terstruktur, *spec-driven development*, TDD ketat, sub-agen mandiri, dan verifikasi empiris sebelum mengklaim pekerjaan selesai.
 
 ---
 
-## 📦 Katalog Skill Berdasarkan Kategori
+## Katalog Skill Berdasarkan Kategori
 
-### Paket 1: Anti-Slop (6 Skill)
+### Paket 1: Anti-Slop (7 Skill)
 
-Filter khusus untuk mencegah keluaran AI generik (*slop*) dalam perancangan antarmuka visual (UI), penulisan narasi/copywriting, tata letak mobile/responsif, dan komentar kode.
+Filter khusus untuk mencegah keluaran AI generik (*slop*) dalam perancangan antarmuka visual (UI), penulisan narasi/copywriting, tata letak mobile/responsif, reproduksi desain 1:1, dan komentar kode.
 
 | Skill | Apa yang Dilakukan | Kapan Digunakan |
 | :--- | :--- | :--- |
@@ -76,6 +76,7 @@ Filter khusus untuk mencegah keluaran AI generik (*slop*) dalam perancangan anta
 | `antislop-copywriting` | Menyempurnakan prosa, judul utama, nada bicara (*tone*), dan tombol CTA agar alami dan bebas gaya klise AI. | Digunakan saat menulis atau mengedit teks, copywriting produk, landing page, atau antarmuka. |
 | `antislop-human` | Menjaga standar aksesibilitas manusia: rasio kontras warna, navigasi keyboard, status fokus, dan affordance interaksi riil. | Digunakan saat menguji antarmuka agar ramah pengguna disabilitas dan memenuhi standar kontras WCAG. |
 | `antislop-layoutmobile` | Mengatur tata letak responsif, grid fleksibel, pencegahan overflow teks/elemen, dan target sentuhan mobile yang nyaman. | Digunakan saat mendesain layout yang harus reflow di berbagai ukuran layar dari ponsel hingga desktop. |
+| `antislop-pixel` | Mereproduksi web UI 1:1 atau mengekstrak spesifikasi Design System (`design.md`) terukur dari screenshot, live link, atau rekaman layar. | Digunakan saat membangun ulang referensi UI secara presisi atau mengekstrak token desain dengan gate piksel dan zoom. |
 | `antislop-ui` | Menerapkan panduan estetika visual antarmuka: harmoni warna, proporsi komponen, dan kehalusan animasi. | Digunakan saat membangun atau merevisi antarmuka visual agar tampak modern dan berstandar produksi. |
 
 ---
@@ -165,7 +166,7 @@ Standar industri rekayasa perangkat lunak profesional: pengembangan berbasis pen
 
 ---
 
-### Paket 5: Engineering & Productivity (39 Skill)
+### Paket 5: Engineering & Productivity (40 Skill)
 
 Koleksi skill tingkat lanjut (Matt Pocock dkk.) untuk wawancara teknis intensif (*grilling*), pemecahan tugas ke tiket spesifikasi, pemodelan domain, dan refactoring modularitas tinggi.
 
@@ -188,6 +189,7 @@ Koleksi skill tingkat lanjut (Matt Pocock dkk.) untuk wawancara teknis intensif 
 | `improve-codebase-architecture` | Memindai arsitektur kode untuk menemukan peluang pembuatan *deep modules* dan menyajikannya dalam laporan perbaikan. | Digunakan saat ingin melakukan audit arsitektur kode atau menyusun roadmap perbaikan modularitas. |
 | `loop-me` | Menggali spesifikasi alur kerja yang ingin dibangun secara mendalam dan berulang di lingkungan workspace. | Digunakan saat merumuskan alur kerja otomasi yang spesifik pada proyek lokal saat ini. |
 | `migrate-to-shoehorn` | Memigrasikan file pengujian dari *type assertion* `as` yang rapuh ke utilitas `@total-typescript/shoehorn`. | Digunakan saat membersihkan type assertion palsu pada pengujian TypeScript demi keakuratan data tes. |
+| `perfect-docs` | Menetapkan standar situs dokumentasi pustaka (Quick starts, Learn, Guides, Reference, satu sumber per fakta, contoh teruji). | Digunakan saat menulis, merestrukturisasi, atau mengaudit situs dokumentasi dan tautan silangnya terhadap kode sumber. |
 | `pr` | Membantu merumuskan deskripsi dan ringkasan perubahan Pull Request yang jelas, padat, dan informatif bagi reviewer. | Digunakan saat menulis deskripsi body PR sebelum mengajukan code review ke tim. |
 | `prototype` | Membangun prototipe kilat (*throwaway prototype*) untuk memvalidasi alur antarmuka, model state, atau kelayakan teknis. | Digunakan saat ingin memastikan kelayakan suatu ide desain sebelum berinvestasi pada kode produksi. |
 | `research` | Melakukan investigasi mendalam terhadap pertanyaan teknis berdasarkan dokumentasi resmi dan mencatatnya ke repositori. | Digunakan saat membutuhkan riset mendalam terhadap library baru, dokumentasi API, atau standar teknis. |
@@ -235,13 +237,14 @@ Skill audit, triage PR/isu GitHub, penyederhanaan kode Rust secara idiomatis, da
 
 ---
 
-### Paket 7: REA - Reverse Engineering Anything (5 Skill)
+### Paket 7: REA - Reverse Engineering Anything (6 Skill)
 
 Alat rekayasa balik (*reverse engineering*) tingkat lanjut untuk target biner native, aplikasi Electron/JavaScript terkompilasi, firmware, dan browser, serta perancangan lingkungan runtime agen.
 
 | Skill | Apa yang Dilakukan | Kapan Digunakan |
 | :--- | :--- | :--- |
 | `rea-analysis-optimization` | Menganalisis dan mengoptimalkan alur kerja investigasi rekayasa balik target biner atau bundel aplikasi. | Digunakan saat proses dekompilasi atau analisis biner mengalami bottleneck performa atau latensi. |
+| `rea-bug-fix` | Memperbaiki cacat REA yang dapat direproduksi tepat pada batas kepemilikannya (tool, kontrak, recovery, lifecycle, hasil). | Digunakan saat memperbaiki bug spesifik pada boundary REA, bukan untuk fitur baru atau audit CI menyeluruh. |
 | `rea-changelog-update` | Mengelola pembaruan changelog dan sinkronisasi versi rilis pada perkakas REA berdasarkan riwayat Git. | Digunakan saat menyiapkan catatan rilis dan dokumentasi perubahan versi pada proyek REA. |
 | `rea-ci-tests-audit` | Mengaudit pengujian CI/CD dan memverifikasi kelayakan runtime paket analisis REA dari false-pass. | Digunakan saat mengaudit integritas test suite atau alur continuous integration pada REA. |
 | `rea-tool-design` | Panduan perancangan antarmuka tool agen REA, skema input, dan penanganan bukti eksekusi (*evidence*). | Digunakan saat merancang kontrak MCP baru, menambah provider analisis, atau merombak kapabilitas tool. |
@@ -249,7 +252,7 @@ Alat rekayasa balik (*reverse engineering*) tingkat lanjut untuk target biner na
 
 ---
 
-### Paket 8: Apple Design, Motion & UI Polish (19 Skill)
+### Paket 8: Apple Design, Motion & UI Polish (20 Skill)
 
 Filosofi perancangan antarmuka visual kelas dunia Apple dan Emil Kowalski: fisika gerak fluida, mikro-animasi berperforma tinggi (60/120 FPS), interaksi sentuh mobile native, dan arsitektur Swift modern.
 
@@ -266,6 +269,7 @@ Filosofi perancangan antarmuka visual kelas dunia Apple dan Emil Kowalski: fisik
 | `choreograph` | Mengoordinasikan koreografi animasi multi-elemen yang berurutan (*staggered entrance/exit*) secara harmonis. | Digunakan saat menganimasikan daftar item kartu, menu dropdown, atau elemen hero yang masuk bertahap. |
 | `emil-design-eng` | Filosofi rekayasa antarmuka Emil Kowalski: detail mikro, press states, origin popover, dan sentuhan visual tak kasat mata. | Digunakan saat memoles komponen UI agar terasa seperti software kelas dunia dan tidak kaku. |
 | `find-animation-opportunities` | Memindai antarmuka atau kode untuk menemukan elemen-elemen statis yang layak diberi sentuhan mikro-animasi. | Digunakan saat aplikasi terasa terlalu datar/kaku dan ingin mencari peluang menambahkan transisi yang bermakna. |
+| `fix-layout-shift` | Melacak dan memperbaiki setiap pergeseran tata letak (CLS) akibat font, gambar, data, atau perubahan teks saat interaksi. | Digunakan saat mengaudit atau memperbaiki konten melompat, tombol bergeser saat diklik, atau flicker saat halaman dimuat. |
 | `gestures` | Mengimplementasikan interaksi berbasis gestur sentuh (drag, swipe, pinch, sheet pull) dengan pegas fisik kenyal. | Digunakan saat membuat komponen bottom sheet, swipeable card, atau navigasi gestur mobile. |
 | `improve-animations` | Mengaudit kode animasi di seluruh repositori dan menyusun rencana peningkatan kualitas gerak secara terstruktur. | Digunakan saat ingin melakukan audit menyeluruh terhadap performa dan rasa animasi di seluruh aplikasi. |
 | `learn-taste` | Menumbuhkan intuisi estetika, kepekaan visual, dan standar selera desain antarmuka modern. | Digunakan saat mengevaluasi nilai estetika antarmuka atau mempertajam penilaian kualitas visual produk. |
@@ -328,7 +332,7 @@ Perkakas resmi dari tim Chrome DevTools (`ChromeDevTools/chrome-devtools-mcp`) u
 
 ---
 
-### Paket 12: Mobile Automation & Testing — ARTEMIS (1 Skill)
+### Paket 12: Mobile Automation & Testing - ARTEMIS (1 Skill)
 
 Framework multimodal resmi dari tim Google (`google/artemis`) untuk otomatisasi pengujian Android otonom, eksplorasi antarmuka aplikasi seluler secara interaktif, diagnostik Logcat/trace, dan orkestrasi perintah ADB melalui Model Context Protocol (MCP).
 
@@ -338,10 +342,10 @@ Framework multimodal resmi dari tim Google (`google/artemis`) untuk otomatisasi 
 
 ---
 
-## 💡 Cara Kerja & Panduan Penggunaan Skill
+## Cara Kerja & Panduan Penggunaan Skill
 
 ### 1. Pemanggilan Otomatis oleh Model (*Model-Invoked*)
-Anda tidak perlu menghafal atau mengetikkan nama skill secara manual. Berikan instruksi dengan maksud yang jelas, agen akan secara cerdas mengenali skill yang relevan berdasarkan deskripsinya:
+Anda tidak perlu menghafal atau mengetikkan nama skill secara manual. Berikan instruksi dengan maksud yang jelas, agen akan mengenali skill yang relevan berdasarkan deskripsinya:
 - *Contoh*: `"Tolong review PR ini apakah ada over-engineering dan kode yang bisa dihapus"` -> Agen otomatis mengaktifkan skill `ponytail-review` atau `code-simplification`.
 - *Contoh*: `"Buatkan animasi pembuka halaman login yang smooth ala Apple"` -> Agen otomatis mengaktifkan skill `apple-design` atau `animate`.
 - *Contoh*: `"Audit keamanan endpoint pembayaran ini terhadap OWASP"` -> Agen otomatis mengaktifkan skill `security-audit` atau `security-and-hardening`.
@@ -356,4 +360,4 @@ Anda juga dapat secara langsung menyebutkan nama skill dalam pesan Anda:
 - *Contoh*: `"Gunakan skill artemis untuk mendiagnosis crash dan memeriksa Logcat perangkat Android."`
 
 ---
-*Dokumen ini diperbarui secara berkala dan memetakan seluruh 164+ skill terpasang di ekosistem Google Antigravity dan multi-agent.*
+*Dokumen ini memetakan seluruh 168 skill unik terpasang di ekosistem Google Antigravity dan multi-agent.*

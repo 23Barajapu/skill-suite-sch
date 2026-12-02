@@ -1,129 +1,144 @@
-# Skill Suite Sch — Universal AI Agent & Skill Suite Installer
+# Skill Suite Sch: Universal AI Agent & Skill Suite Installer
 
-> Repositori resmi installer dan pengelola seluruh **164+ Skill Unik** dan **2 Plugin Lifecycle** untuk **Google Antigravity, Kiro IDE, Claude Code, Cursor, Windsurf, dan VS Code** di lintas sistem operasi (**Windows, macOS, dan Linux**).
+Installer dan pengelola **168 Skill Unik** serta **2 Plugin Antigravity** (`RTK` dan `Superpowers`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
 
 [![OS: Windows](https://img.shields.io/badge/OS-Windows-0078D6?logo=windows&logoColor=white)](#1-windows-powershell)
-[![OS: macOS](https://img.shields.io/badge/OS-macOS-000000?logo=apple&logoColor=white)](#2-macos-terminal)
-[![OS: Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)](#3-linux-terminal)
-[![Skills: 164+](https://img.shields.io/badge/Skills-164%2B%20Available-brightgreen)](#-paket-skill-yang-tersedia-12-paket)
-[![Packages: 12 Modules](https://img.shields.io/badge/Packages-12%20Modules-blueviolet)](#-paket-skill-yang-tersedia-12-paket)
-[![Plugins: 2](https://img.shields.io/badge/Plugins-RTK%20%26%20Superpowers-blue)](#-plugin-ekosistem)
+[![OS: macOS](https://img.shields.io/badge/OS-macOS-000000?logo=apple&logoColor=white)](#2-macos-dan-linux-bash)
+[![OS: Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)](#2-macos-dan-linux-bash)
+[![Skills: 168](https://img.shields.io/badge/Skills-168%20Unique-brightgreen)](#paket-skill-yang-tersedia-12-paket)
+[![Packages: 12 Modules](https://img.shields.io/badge/Packages-12%20Modules-blueviolet)](#paket-skill-yang-tersedia-12-paket)
+[![Plugins: 2](https://img.shields.io/badge/Plugins-RTK%20%26%20Superpowers-blue)](#plugin-ekosistem)
 
 ---
 
-## ⚡ Instalasi Cepat Satu Baris (Web One-Liner)
-
-Pemasangan dapat dilakukan langsung tanpa perlu meng-clone repositori secara manual. Buka terminal pada komputer Anda dan jalankan satu baris perintah sesuai sistem operasi:
+## Instalasi Cepat
 
 ### 1. Windows (PowerShell)
+
+Jalankan langsung tanpa clone repositori:
+
 ```powershell
 irm https://raw.githubusercontent.com/23Barajapu/skill-suite-sch/main/scripts/skill.ps1 | iex
 ```
 
-### 2. macOS (Terminal)
+`scripts/skill.ps1` mendeteksi AI Agent yang terpasang, menampilkan pemilih target dan 12 paket skill (tekan **Enter** untuk semua default), serta mengunduh repositori skill secara otomatis ke folder sementara bila belum tersedia di lokal.
+
+### 2. macOS dan Linux (Bash)
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/23Barajapu/skill-suite-sch/main/scripts/skill.sh | bash
 ```
 
-### 3. Linux (Terminal)
-```bash
-curl -fsSL https://raw.githubusercontent.com/23Barajapu/skill-suite-sch/main/scripts/skill.sh | bash
-```
-
-> **Catatan**: Installer otomatis mendeteksi AI Agent / IDE yang terpasang, menyajikan opsi pemilihan paket skill interaktif (cukup tekan **Enter** untuk memasang seluruh paket default), dan memvalidasi kompatibilitas frontmatter skill secara instan.
+> **Catatan status `skill.sh`**: Skrip `scripts/skill.sh` saat ini membaca folder repositori skill dari direktori kerja lokal dan belum memanggil auto-download maupun filter `--package` di `run_install()`. Jika folder skill lokal belum ada, gunakan Windows (`scripts/skill.ps1`) atau clone masing-masing sub-repositori terlebih dahulu sebelum menjalankan `./scripts/skill.sh`.
 
 ---
 
-## 📑 Daftar Isi
-1. [Fitur Unggulan](#-fitur-unggulan)
-2. [Target AI Agent & Direktori Konfigurasi](#-target-ai-agent--direktori-konfigurasi)
-3. [Paket Skill yang Tersedia (12 Paket)](#-paket-skill-yang-tersedia-12-paket)
-4. [Opsi dan Parameter CLI](#-opsi-dan-parameter-cli)
-5. [Plugin Ekosistem](#-plugin-ekosistem)
-6. [Dokumentasi Lengkap](#-dokumentasi-lengkap)
-7. [Lisensi dan Kontributor](#-lisensi-dan-kontributor)
+## Daftar Isi
+
+1. [Fitur Utama](#fitur-utama)
+2. [Target AI Agent dan Direktori Konfigurasi](#target-ai-agent-dan-direktori-konfigurasi)
+3. [Paket Skill yang Tersedia (12 Paket)](#paket-skill-yang-tersedia-12-paket)
+4. [Opsi dan Parameter CLI](#opsi-dan-parameter-cli)
+5. [Plugin Ekosistem](#plugin-ekosistem)
+6. [Dokumentasi Lengkap](#dokumentasi-lengkap)
+7. [Lisensi dan Kontributor](#lisensi-dan-kontributor)
 
 ---
 
-## 🚀 Fitur Unggulan
+## Fitur Utama
 
-- **Universal Multi-Agent Support**: Mendukung otomatisasi pemasangan ke **6 lingkungan kerja agen sekaligus**: Google Antigravity, Kiro IDE, Claude Code, Cursor, Windsurf, dan VS Code / Cline.
-- **Smart Environment Auto-Detection**: Secara cerdas memindai lingkungan sistem komputer untuk menemukan AI Agent mana saja yang aktif dan siap dipasangi skill.
-- **Interactive Package Selector with Safe Default**: Pengguna dapat memilih untuk memasang paket tertentu saja atau seluruh **164+ skill** hanya dengan menekan tombol **Enter** (tanpa perlu mengetik ulang).
-- **Progressive Disclosure & Token Efficiency**: Konten skill dimuat secara *on-demand*, memangkas pemborosan token konteks pada model AI hingga 90%.
-- **Zero-Dependency Installation**: Skrip instalasi bekerja langsung menggunakan PowerShell bawaan Windows atau Bash bawaan macOS/Linux tanpa memerlukan dependensi runtime tambahan.
+- **Dukungan Multi-Agent**: Menulis konfigurasi ke 6 lingkungan kerja sekaligus (Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline).
+- **Deteksi Lingkungan Otomatis**: Memindai direktori konfigurasi dan binary CLI tiap AI Agent yang terpasang di perangkat.
+- **Pemilihan Target & Paket Interaktif**: Mendukung pemilihan agen target dan paket skill tertentu atau seluruh paket default dengan menekan **Enter**.
+- **Pemuatan On-Demand**: Struktur `SKILL.md` memuat instruksi lengkap hanya saat skill relevan dipanggil.
+- **Tanpa Dependensi Tambahan**: Berjalan langsung di PowerShell bawaan Windows atau Bash di macOS/Linux (membutuhkan `git` untuk pengunduhan repositori).
 
 ---
 
-## 🎯 Target AI Agent & Direktori Konfigurasi
+## Target AI Agent dan Direktori Konfigurasi
 
-Installer secara otomatis menyelaraskan struktur berkas (format `SKILL.md`, `.mdc`, atau aturan rule) sesuai standar masing-masing agen:
+Installer menyelaraskan format berkas aturan sesuai standar masing-masing target:
 
 | AI Agent / IDE | Jalur Pemasangan Konfigurasi | Format Aturan |
 | :--- | :--- | :--- |
 | **Google Antigravity** | `~/.gemini/config/skills/`<br>`~/.gemini/config/plugins/` | Native `SKILL.md` & Plugins |
 | **Kiro IDE** | `~/.kiro/skills/` | Native `SKILL.md` |
-| **Claude Code / Desktop** | `~/.claude/skills/` | Claude Agent Skill Format |
+| **Claude Code / Desktop** | `~/.claude/skills/`<br>`~/.claude/rules/` | Native `SKILL.md` & Rules `.md` |
 | **Windsurf (Codeium)** | `~/.codeium/windsurf/rules/` | Global Rules `.md` |
 | **Cursor IDE** | `~/.cursor/rules/` | Cursor Rules `.mdc` |
-| **VS Code / Cline** | `~/.cline/rules/` | Markdown Rules |
+| **VS Code / Cline** | `~/.cline/rules/` | Markdown Rules `.md` |
 
 ---
 
-## 📦 Paket Skill yang Tersedia (12 Paket)
+## Paket Skill yang Tersedia (12 Paket)
 
-Seluruh **164+ Skill Unik** dikurasi ke dalam 12 paket fungsional:
+Seluruh **168 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke 12 paket berikut:
 
-| No | Nama Paket | Jumlah | Deskripsi & Cakupan Fungsional |
+| No | Nama Paket | Jumlah Terpetakan | Cakupan Fungsional |
 | :---: | :--- | :---: | :--- |
-| **1** | **Anti-Slop** | 6 Skill | Desain antarmuka bersih, copywriting non-AI, aksesibilitas humanis, dan tata letak responsif. |
-| **2** | **Caveman & Token Efficiency** | 26 Skill | Komunikasi ultra-ringkas, kompresi konteks, metrik token, dan knowledge graph code architecture. |
-| **3** | **Ponytail** | 6 Skill | Koding pragmatis minimalis, audit bloatware, dan pencegahan over-engineering. |
-| **4** | **Agent Core Engineering** | 26 Skill | Desain API stabil, TDD, audit keamanan OWASP, penanganan bug sistematis, dan CI/CD pipeline. |
-| **5** | **Engineering & Productivity** | 39 Skill | Praktik rekayasa Matt Pocock: TDD, safe refactor, lean build, triage issue/PR, dan migrasi tipe. |
-| **6** | **RTK Specialist** | 13 Skill | CLI token killer proxy, TDD Rust, eliminasi output log terminal redundan hingga 90%. |
-| **7** | **REA - Reverse Engineering Anything** | 5 Skill | Rekayasa balik biner native, aplikasi Electron, runtime browser, dan pembuatan AgentEnv. |
-| **8** | **Apple Design & Motion** | 19 Skill | Fisika fluida Apple, animasi 60/120fps, nuansa Emil Kowalski, interaksi mobile native, & Swift modern. |
-| **9** | **Security Audit & Pen-Testing** | 1 Skill | Audit keamanan mendalam, deteksi celah OWASP, inspeksi API, dan pen-testing. |
-| **10** | **Superpowers Workflow** | 15 Skill | Metodologi rekayasa agen (brainstorming, spec-first, TDD ketat, git worktree, delegasi sub-agen paralel). |
-| **11** | **Chrome DevTools MCP** | 8 Skill | Otomasi browser via Chrome DevTools MCP, audit a11y, Core Web Vitals (LCP), dan memory leak. |
-| **12** | **ARTEMIS Mobile Testing** | 1 Skill | Pengujian otomatis Android, eksplorasi UI lintas aplikasi, diagnostik Logcat, dan orkestrasi ADB multimodal. |
-| **TOTAL** | | **164+ Skill** | **12 Repositori Terkurasi Lintas Domain** |
+| **1** | **Anti-Slop** | 7 | Desain UI terarah, copywriting non-AI, aksesibilitas WCAG, layout responsif, reproduksi piksel, dan komentar kode. |
+| **2** | **Caveman & Token Efficiency** | 26 | Respons ringkas hemat token, kompresi memori, knowledge graph kode (`graphify`), dan kontrol kualitas. |
+| **3** | **Ponytail** | 6 | Implementasi minimalis, audit bloatware, pelacakan shortcut teknis, dan review diff. |
+| **4** | **Agent Core Engineering** | 26 | Desain API, TDD, audit keamanan, debugging sistematis, migrasi, dan CI/CD pipeline. |
+| **5** | **Engineering & Productivity** | 40 | Praktik rekayasa TDD, safe refactor, triage issue/PR, migrasi tipe, dan manajemen setup agen. |
+| **6** | **RTK Specialist** | 13 | CLI token proxy, TDD Rust, optimasi performa CLI, dan review keamanan hook. |
+| **7** | **REA - Reverse Engineering Anything** | 6 | Analisis biner native, aplikasi Electron/JS, runtime browser, perbaikan bug boundary, dan AgentEnv. |
+| **8** | **Apple Design & Motion** | 20 | Desain interaksi Apple, animasi web dan Expo, audit motion, perbaikan CLS, UI polish, dan Swift modern. |
+| **9** | **Security Audit & Pen-Testing** | 1 | Panduan audit keamanan dan pen-testing untuk codebase, API, service, dan CLI. |
+| **10** | **Superpowers Workflow** | 15 | Brainstorming, penulisan rencana, TDD, git worktree, dan orkestrasi sub-agen paralel. |
+| **11** | **Chrome DevTools MCP** | 8 | Otomasi dan inspeksi browser via Chrome DevTools MCP, audit a11y, LCP, dan memory leak. |
+| **12** | **ARTEMIS Mobile Testing** | 1 | Pengujian otomatis Android, eksplorasi UI lintas aplikasi, Logcat, dan kontrol ADB. |
+
+> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **168 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori; menu pemilihan paket di skrip masih menampilkan angka ringkasan awal 155 pada header default).
 
 ---
 
-## 🛠 Opsi dan Parameter CLI
+## Opsi dan Parameter CLI
 
-Jika Anda menjalankan skrip secara lokal atau ingin menyesuaikan opsi instalasi:
+### Windows (`scripts/skill.ps1`)
 
-| Parameter Windows | Parameter macOS / Linux | Fungsi / Kegunaan |
-| :--- | :--- | :--- |
-| *(tanpa argumen)* | *(tanpa argumen)* | Mode interaktif: deteksi agen AI otomatis dan pemilihan paket (tekan Enter untuk Default). |
-| `-Target <all\|1,2>` | `--target <all\|1,2>` | Menentukan target pemasangan spesifik (`antigravity`, `kiro`, `claude`, `windsurf`, `cursor`, `vscode`, atau `all`). |
-| `-Package <all\|1,12>` | `--package <all\|1,12>` | Menentukan nomor paket skill yang dipasang (contoh: `1,6,10` atau `all`). |
-| `-NonInteractive` / `-Yes` | `--yes` / `-y` | Menjalankan instalasi tanpa jeda prompt konfirmasi. |
-| `-Force` | `--force` / `-f` | Menimpa (*overwrite*) seluruh berkas skill yang sudah ada dengan versi terbaru. |
+| Parameter | Fungsi / Kegunaan |
+| :--- | :--- |
+| *(tanpa argumen)* | Mode interaktif: deteksi AI Agent otomatis dan pemilihan paket (Enter untuk default). |
+| `-Target <all\|1,2\|nama>` | Menentukan target pemasangan (`antigravity`, `kiro`, `claude`, `windsurf`, `cursor`, `vscode`, `all`, atau nomor `1`-`6`). |
+| `-Package <all\|1,12>` | Menentukan paket skill yang dipasang (contoh: `1,6,10` atau `all`). |
+| `-NonInteractive` / `-Yes` / `-Y` | Menjalankan instalasi tanpa prompt konfirmasi interaktif. |
+| `-Force` | Menimpa berkas skill dan plugin yang sudah ada dengan versi terbaru. |
+| `-CloneLocal` | Mengkloning repositori skill terpilih ke direktori workspace lokal sebelum pemasangan. |
+| `-Check` | Mengaudit pemetaan skill global terhadap `$SKILL_MAP`. |
+| `-TargetDir <path>` | Mengubah direktori target skills Antigravity bawaan. |
+
+### macOS dan Linux (`scripts/skill.sh`)
+
+| Parameter | Fungsi / Kegunaan |
+| :--- | :--- |
+| *(tanpa argumen)* | Mode interaktif untuk memilih target agen. |
+| `--target <all\|1,2\|nama>` / `-t` | Menentukan target pemasangan (`antigravity`, `kiro`, `claude`, `windsurf`, `cursor`, `vscode`, `all`, atau nomor `1`-`6`). |
+| `--yes` / `-y` / `--non-interactive` | Menjalankan instalasi tanpa prompt konfirmasi. |
+| `--force` / `-f` | Menimpa berkas skill yang sudah ada. |
+| `--check` | Menghitung jumlah skill yang terpasang di `~/.gemini/config/skills`. |
+| `--package` / `-p`, `--clone` | Terparsing oleh skrip, belum diaktifkan pada logika `run_install()`. |
 
 ---
 
-## 🔌 Plugin Ekosistem
+## Plugin Ekosistem
+
+Dipasang ke `~/.gemini/config/plugins/` saat target **Google Antigravity** dipilih:
 
 1. **RTK Plugin (`~/.gemini/config/plugins/rtk`)**:  
-   Mencegat perintah shell terminal (`PreToolUse`) dan memangkas log output berulang hingga 60%–90%, menghemat kuota konteks secara masif.
+   Mengonfigurasi lifecycle hook `PreToolUse` (`rtk hook antigravity`) dan aturan `rules/AGENTS.md` untuk memadatkan keluaran perintah terminal yang berulang.
 2. **Superpowers Plugin (`~/.gemini/config/plugins/superpowers`)**:  
-   Mengarahkan agen AI pada metodologi rekayasa *spec-driven development*, sub-agen paralel, dan verifikasi berbasis bukti sebelum kode disetujui.
+   Menyediakan definisi plugin workflow agen untuk perencanaan spesifikasi, delegasi sub-agen, dan verifikasi sebelum selesai.
 
 ---
 
-## 📖 Dokumentasi Lengkap
+## Dokumentasi Lengkap
 
-Untuk panduan mendalam setiap skill, skenario penggunaan, dan contoh prompt pemanggilan:
-* [Katalog Lengkap Skill & Plugin](CATALOG_SKILLS_DAN_PLUGIN.md)
-* Panduan Antigravity: `~/.gemini/antigravity/builtin/skills/antigravity_guide/SKILL.md`
+- [Katalog Lengkap Skill & Plugin](CATALOG_SKILLS_DAN_PLUGIN.md)
+- Panduan Antigravity: `~/.gemini/antigravity/builtin/skills/antigravity_guide/SKILL.md`
 
 ---
 
-## 📄 Lisensi dan Kontributor
+## Lisensi dan Kontributor
 
-Seluruh skill dan plugin dikurasi dari karya terbaik komunitas *agentic software engineering* dunia (`addyosmani`, `obra`, `emilkowalski`, `mattpocock`, `rtk-ai`, `ChromeDevTools`, `google`, `cloudflare`, dll.).  
-Dilisensikan di bawah lisensi MIT / Apache 2.0 sesuai dengan lisensi masing-masing proyek *upstream*.
+Seluruh skill dan plugin berasal dari proyek komunitas masing-masing upstream (`addyosmani`, `miqdadbadjuber`, `emilkowalski`, `JuliusBrussee`, `DietrichGebert`, `mattpocock`, `rtk-ai`, `morluto`, `obra`, `ChromeDevTools`, `google`, `cloudflare`) dan mengikuti lisensi MIT / Apache 2.0 dari tiap repositori asli.

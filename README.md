@@ -1,13 +1,13 @@
 # Skill Suite Sch: Universal AI Agent & Skill Suite Installer
 
-Installer dan pengelola **168 Skill Unik** serta **2 Plugin Antigravity** (`RTK` dan `Superpowers`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
+Installer dan pengelola **168 Skill Unik** serta **3 Plugin Antigravity** (`RTK`, `Superpowers`, dan `agy-fast`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
 
 [![OS: Windows](https://img.shields.io/badge/OS-Windows-0078D6?logo=windows&logoColor=white)](#1-windows-powershell)
 [![OS: macOS](https://img.shields.io/badge/OS-macOS-000000?logo=apple&logoColor=white)](#2-macos-dan-linux-bash)
 [![OS: Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)](#2-macos-dan-linux-bash)
 [![Skills: 168](https://img.shields.io/badge/Skills-168%20Unique-brightgreen)](#paket-skill-yang-tersedia-12-paket)
 [![Packages: 12 Modules](https://img.shields.io/badge/Packages-12%20Modules-blueviolet)](#paket-skill-yang-tersedia-12-paket)
-[![Plugins: 2](https://img.shields.io/badge/Plugins-RTK%20%26%20Superpowers-blue)](#plugin-ekosistem)
+[![Plugins: 3](https://img.shields.io/badge/Plugins-RTK%2C%20Superpowers%20%26%20agy--fast-blue)](#plugin-ekosistem)
 
 ---
 
@@ -129,6 +129,8 @@ Dipasang ke `~/.gemini/config/plugins/` saat target **Google Antigravity** dipil
    Mengonfigurasi lifecycle hook `PreToolUse` (`rtk hook antigravity`) dan aturan `rules/AGENTS.md` untuk memadatkan keluaran perintah terminal yang berulang.
 2. **Superpowers Plugin (`~/.gemini/config/plugins/superpowers`)**:  
    Menyediakan definisi plugin workflow agen untuk perencanaan spesifikasi, delegasi sub-agen, dan verifikasi sebelum selesai.
+3. **agy-fast Plugin (`~/.gemini/config/plugins/agy-fast`)**:  
+   Plugin akselerator MCP (membutuhkan Node.js >= 20) untuk batched search, symbol-aware slice reading, atomic multi-hunk edit, concurrent checks, dan session snapshot.
 
 ---
 

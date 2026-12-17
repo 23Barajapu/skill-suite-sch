@@ -351,6 +351,13 @@ command as `rtk proxy <cmd>` only when its result is unusable: empty when
 output was clearly expected, contradicting its exit code, or garbled.
 EOF
         fi
+
+        # agy-fast Plugin (MCP Accelerator, butuh Node.js >= 20)
+        if [[ ! -f "${PLUGINS_DIR}/agy-fast/plugin.json" || "${FORCE}" -eq 1 ]]; then
+            if command -v node >/dev/null 2>&1 && [[ -f "${WORKSPACE_DIR}/agy-fast/scripts/install.mjs" ]]; then
+                node "${WORKSPACE_DIR}/agy-fast/scripts/install.mjs" install >/dev/null 2>&1 || true
+            fi
+        fi
     fi
 
     echo -e "

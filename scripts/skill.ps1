@@ -85,7 +85,7 @@ $REMOTE_REPOS = @(
     @{ Name = "artemis";              Url = "https://github.com/18schwarz/artemis-sch.git";              UpstreamUrl = "https://github.com/google/artemis.git";                 SkillPath = "skills" }
 )
 
-# Pemetaan lengkap 168 Skill Unik untuk Sinkronisasi & Backup
+# Pemetaan lengkap 172 Skill Unik untuk Sinkronisasi & Backup
 $SKILL_MAP = @{
     caveman = @{
         upstream_repo        = "https://github.com/JuliusBrussee/caveman.git"
@@ -106,7 +106,8 @@ $SKILL_MAP = @{
         upstream_repo        = "https://github.com/DietrichGebert/ponytail.git"
         upstream_skill_path  = "skills"
         local_skill_prefixes = @("ponytail", "ponytail-audit", "ponytail-debt",
-                                  "ponytail-gain", "ponytail-help", "ponytail-review")
+                                  "ponytail-gain", "ponytail-help", "ponytail-review",
+                                  "ponytail-task-to-pr")
         backup_repo          = "https://github.com/18schwarz/ponytail-sch.git"
         backup_branch        = "backup-lokal"
     }
@@ -141,7 +142,7 @@ $SKILL_MAP = @{
                                   "writing-shape", "git-guardrails-claude-code", "migrate-to-shoehorn",
                                   "scaffold-exercises", "setup-pre-commit", "grill-me", "grilling",
                                   "handoff", "teach", "to-questionnaire", "wait-what", "writing-for-agents",
-                                  "chief-of-staff", "software-factory", "perfect-docs")
+                                  "chief-of-staff", "software-factory", "perfect-docs", "ea")
         backup_repo          = "https://github.com/18schwarz/engineering-skills-sch.git"
         backup_branch        = "backup-lokal"
     }
@@ -166,8 +167,9 @@ $SKILL_MAP = @{
     'rea' = @{
         upstream_repo        = "https://github.com/morluto/rea.git"
         upstream_skill_path  = ".agents/skills"
-        local_skill_prefixes = @("rea-analysis-optimization", "rea-bug-fix", "rea-changelog-update",
-                                  "rea-ci-tests-audit", "rea-tool-design", "reverse-engineer-anything")
+        local_skill_prefixes = @("rea-analysis-optimization", "rea-artifact-format", "rea-bug-fix",
+                                  "rea-changelog-update", "rea-ci-tests-audit", "rea-tool-design",
+                                  "reverse-engineer-anything")
         backup_repo          = "https://github.com/18schwarz/rea-sch.git"
         backup_branch        = "backup-lokal"
     }
@@ -178,7 +180,7 @@ $SKILL_MAP = @{
                                   "apple-design", "ask-sonner", "break-ui", "emil-design-eng",
                                   "find-animation-opportunities", "improve-animations", "mobile-native",
                                   "pick-ui-library", "review-animations", "write-swift",
-                                  "ask-emil", "choreograph", "fix-layout-shift", "gestures", "learn-taste", "remove-animations")
+                                  "ask-emil", "choreograph", "fix-layout-shift", "gestures", "interrupt-ui", "learn-taste", "remove-animations")
         backup_repo          = "https://github.com/18schwarz/apple-design.git"
         backup_branch        = "backup-lokal"
     }
@@ -217,6 +219,13 @@ $SKILL_MAP = @{
         backup_repo          = "https://github.com/18schwarz/artemis-sch.git"
         backup_branch        = "backup-lokal"
     }
+    'agy-fast' = @{
+        upstream_repo        = "https://github.com/INK-Q/agy-fast.git"
+        local_skill_prefixes = @()
+        local_plugin_path    = "agy-fast"
+        backup_repo          = ""
+        backup_branch        = "main"
+    }
 }
 
 # ==============================================================================
@@ -225,12 +234,12 @@ $SKILL_MAP = @{
 $SKILL_PACKAGES = @(
     @{ Id = 1;  Key = "anti-slop";            Name = "Anti-Slop";                  Count = 7;  Desc = "UI Bersih, Aksesibilitas, Pixel & Anti-AI";    Repos = @("anti-slop") },
     @{ Id = 2;  Key = "caveman";              Name = "Caveman & Token Efficiency"; Count = 26; Desc = "Kompresi Konteks, Graphify, Hemat Token";       Repos = @("caveman") },
-    @{ Id = 3;  Key = "ponytail";             Name = "Ponytail";                   Count = 6;  Desc = "Koding Pragmatis, Minimalis, Anti-Bloat";        Repos = @("ponytail-bara", "ponytail") },
+    @{ Id = 3;  Key = "ponytail";             Name = "Ponytail";                   Count = 7;  Desc = "Koding Pragmatis, Minimalis, Anti-Bloat";        Repos = @("ponytail-bara", "ponytail") },
     @{ Id = 4;  Key = "agent-skills";         Name = "Agent Core Engineering";     Count = 26; Desc = "API Design, TDD, OWASP, Debugging Sistematis";  Repos = @("agent-skills") },
-    @{ Id = 5;  Key = "engineering-skills";   Name = "Engineering & Productivity"; Count = 40; Desc = "Praktik Rekayasa Matt Pocock, TDD, Refactor";    Repos = @("engineering-skills") },
+    @{ Id = 5;  Key = "engineering-skills";   Name = "Engineering & Productivity"; Count = 41; Desc = "Praktik Rekayasa Matt Pocock, TDD, Refactor";    Repos = @("engineering-skills") },
     @{ Id = 6;  Key = "rtk";                  Name = "RTK Specialist";             Count = 13; Desc = "CLI Token Killer Proxy, Rust TDD";              Repos = @("rtk") },
-    @{ Id = 7;  Key = "rea";                  Name = "REA - Reverse Engineering";  Count = 6;  Desc = "Rekayasa Balik Biner, Native, & Web Runtime";    Repos = @("rea") },
-    @{ Id = 8;  Key = "apple-design";         Name = "Apple Design & Motion";      Count = 20; Desc = "Fisika Fluida, Animasi 60fps, Swift Modern";     Repos = @("apple-design") },
+    @{ Id = 7;  Key = "rea";                  Name = "REA - Reverse Engineering";  Count = 7;  Desc = "Rekayasa Balik Biner, Native, & Web Runtime";    Repos = @("rea") },
+    @{ Id = 8;  Key = "apple-design";         Name = "Apple Design & Motion";      Count = 21; Desc = "Fisika Fluida, Animasi 60fps, Swift Modern";     Repos = @("apple-design") },
     @{ Id = 9;  Key = "security-audit-skill"; Name = "Security Audit & Pen-Testing";Count = 1; Desc = "Audit Keamanan OWASP, Inspeksi API";            Repos = @("security-audit-skill") },
     @{ Id = 10; Key = "superpowers";          Name = "Superpowers Workflow";       Count = 15; Desc = "Metodologi Agen, Spec-First, Sub-Agent Paralel"; Repos = @("superpowers") },
     @{ Id = 11; Key = "chrome-devtools-mcp";   Name = "Chrome DevTools MCP";        Count = 8;  Desc = "Otomasi Browser, Core Web Vitals, Memory Leak";   Repos = @("chrome-devtools-mcp") },
@@ -608,6 +617,41 @@ output was clearly expected, contradicting its exit code, or garbled.
     }
     if (Test-Path $rtkPluginJson) {
         $installedList += "RTK (Token Proxy)"
+    }
+
+    # 3. agy-fast Plugin (MCP Accelerator)
+    $agyDest = Join-Path $LOCAL_PLUGINS_DIR "agy-fast"
+    $agyPluginJson = Join-Path $agyDest "plugin.json"
+    if ((-not (Test-Path $agyPluginJson) -or $ForceOverwrite) -and (Get-Command node -ErrorAction SilentlyContinue)) {
+        $nodeMajorRaw = (& node -p "process.versions.node.split('.')[0]" 2>$null | Out-String).Trim()
+        $nodeMajor = 0
+        if ([int]::TryParse($nodeMajorRaw, [ref]$nodeMajor) -and $nodeMajor -ge 20) {
+            $agyInstaller = ""
+            foreach ($cand in @((Join-Path $SourceDir "agy-fast"), (Join-Path $WORKSPACE_DIR "agy-fast"))) {
+                $p = Join-Path $cand "scripts\install.mjs"
+                if (-not [string]::IsNullOrWhiteSpace($cand) -and (Test-Path $p)) {
+                    $agyInstaller = $p
+                    break
+                }
+            }
+            $agyTemp = ""
+            if (-not $agyInstaller) {
+                $agyTemp = Join-Path $env:TEMP ("agy-fast-" + (Get-Date -Format "yyyyMMddHHmmss"))
+                $cloneRes = Invoke-GitWithSpinner -Message "Mengunduh agy-fast..." -GitArgs @("-c", "credential.helper=", "clone", "--depth", "1", "--quiet", "https://github.com/INK-Q/agy-fast.git", $agyTemp)
+                if ($cloneRes.ExitCode -eq 0 -and (Test-Path (Join-Path $agyTemp "scripts\install.mjs"))) {
+                    $agyInstaller = Join-Path $agyTemp "scripts\install.mjs"
+                }
+            }
+            if ($agyInstaller) {
+                try { & node $agyInstaller install 2>&1 | Out-Null } catch {}
+            }
+            if ($agyTemp -and (Test-Path $agyTemp)) {
+                Remove-Item -Path $agyTemp -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+    if (Test-Path $agyPluginJson) {
+        $installedList += "agy-fast (MCP Accelerator)"
     }
 
     return $installedList

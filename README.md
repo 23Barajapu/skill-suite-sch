@@ -1,11 +1,11 @@
 # Skill Suite Sch: Universal AI Agent & Skill Suite Installer
 
-Installer dan pengelola **168 Skill Unik** serta **3 Plugin Antigravity** (`RTK`, `Superpowers`, dan `agy-fast`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
+Installer dan pengelola **172 Skill Unik** serta **3 Plugin Antigravity** (`RTK`, `Superpowers`, dan `agy-fast`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
 
 [![OS: Windows](https://img.shields.io/badge/OS-Windows-0078D6?logo=windows&logoColor=white)](#1-windows-powershell)
 [![OS: macOS](https://img.shields.io/badge/OS-macOS-000000?logo=apple&logoColor=white)](#2-macos-dan-linux-bash)
 [![OS: Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)](#2-macos-dan-linux-bash)
-[![Skills: 168](https://img.shields.io/badge/Skills-168%20Unique-brightgreen)](#paket-skill-yang-tersedia-12-paket)
+[![Skills: 172](https://img.shields.io/badge/Skills-172%20Unique-brightgreen)](#paket-skill-yang-tersedia-12-paket)
 [![Packages: 12 Modules](https://img.shields.io/badge/Packages-12%20Modules-blueviolet)](#paket-skill-yang-tersedia-12-paket)
 [![Plugins: 3](https://img.shields.io/badge/Plugins-RTK%2C%20Superpowers%20%26%20agy--fast-blue)](#plugin-ekosistem)
 
@@ -72,24 +72,24 @@ Installer menyelaraskan format berkas aturan sesuai standar masing-masing target
 
 ## Paket Skill yang Tersedia (12 Paket)
 
-Seluruh **168 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke 12 paket berikut:
+Seluruh **172 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke 12 paket berikut:
 
 | No | Nama Paket | Jumlah Terpetakan | Cakupan Fungsional |
 | :---: | :--- | :---: | :--- |
 | **1** | **Anti-Slop** | 7 | Desain UI terarah, copywriting non-AI, aksesibilitas WCAG, layout responsif, reproduksi piksel, dan komentar kode. |
 | **2** | **Caveman & Token Efficiency** | 26 | Respons ringkas hemat token, kompresi memori, knowledge graph kode (`graphify`), dan kontrol kualitas. |
-| **3** | **Ponytail** | 6 | Implementasi minimalis, audit bloatware, pelacakan shortcut teknis, dan review diff. |
+| **3** | **Ponytail** | 7 | Implementasi minimalis, audit bloatware, pelacakan shortcut teknis, dan review diff. |
 | **4** | **Agent Core Engineering** | 26 | Desain API, TDD, audit keamanan, debugging sistematis, migrasi, dan CI/CD pipeline. |
-| **5** | **Engineering & Productivity** | 40 | Praktik rekayasa TDD, safe refactor, triage issue/PR, migrasi tipe, dan manajemen setup agen. |
+| **5** | **Engineering & Productivity** | 41 | Praktik rekayasa TDD, safe refactor, triage issue/PR, migrasi tipe, dan manajemen setup agen. |
 | **6** | **RTK Specialist** | 13 | CLI token proxy, TDD Rust, optimasi performa CLI, dan review keamanan hook. |
-| **7** | **REA - Reverse Engineering Anything** | 6 | Analisis biner native, aplikasi Electron/JS, runtime browser, perbaikan bug boundary, dan AgentEnv. |
-| **8** | **Apple Design & Motion** | 20 | Desain interaksi Apple, animasi web dan Expo, audit motion, perbaikan CLS, UI polish, dan Swift modern. |
+| **7** | **REA - Reverse Engineering Anything** | 7 | Analisis biner native, aplikasi Electron/JS, runtime browser, perbaikan bug boundary, dan AgentEnv. |
+| **8** | **Apple Design & Motion** | 21 | Desain interaksi Apple, animasi web dan Expo, audit motion, perbaikan CLS, UI polish, dan Swift modern. |
 | **9** | **Security Audit & Pen-Testing** | 1 | Panduan audit keamanan dan pen-testing untuk codebase, API, service, dan CLI. |
 | **10** | **Superpowers Workflow** | 15 | Brainstorming, penulisan rencana, TDD, git worktree, dan orkestrasi sub-agen paralel. |
 | **11** | **Chrome DevTools MCP** | 8 | Otomasi dan inspeksi browser via Chrome DevTools MCP, audit a11y, LCP, dan memory leak. |
 | **12** | **ARTEMIS Mobile Testing** | 1 | Pengujian otomatis Android, eksplorasi UI lintas aplikasi, Logcat, dan kontrol ADB. |
 
-> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **168 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori).
+> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **172 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori).
 
 ---
 
@@ -143,4 +143,4 @@ Dipasang ke `~/.gemini/config/plugins/` saat target **Google Antigravity** dipil
 
 ## Lisensi dan Kontributor
 
-Seluruh skill dan plugin berasal dari proyek komunitas masing-masing upstream (`addyosmani`, `miqdadbadjuber`, `emilkowalski`, `JuliusBrussee`, `DietrichGebert`, `mattpocock`, `rtk-ai`, `morluto`, `obra`, `ChromeDevTools`, `google`, `cloudflare`) dan mengikuti lisensi MIT / Apache 2.0 dari tiap repositori asli.
+Seluruh skill dan plugin berasal dari proyek komunitas masing-masing upstream (`addyosmani`, `miqdadbadjuber`, `emilkowalski`, `JuliusBrussee`, `DietrichGebert`, `mattpocock`, `rtk-ai`, `morluto`, `obra`, `ChromeDevTools`, `google`, `cloudflare`, `INK-Q`) dan mengikuti lisensi MIT / Apache 2.0 dari tiap repositori asli.

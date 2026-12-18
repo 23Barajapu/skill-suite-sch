@@ -83,7 +83,7 @@ $REMOTE_REPOS = @(
     @{ Name = "security-audit-skill"; Url = "https://github.com/18schwarz/security-audit-skill.git";     UpstreamUrl = "https://github.com/cloudflare/security-audit-skill.git";SkillPath = "skills" },
     @{ Name = "superpowers";          Url = "https://github.com/18schwarz/superpowers-sch.git";          UpstreamUrl = "https://github.com/obra/superpowers.git";               SkillPath = "skills" },
     @{ Name = "artemis";              Url = "https://github.com/18schwarz/artemis-sch.git";              UpstreamUrl = "https://github.com/google/artemis.git";                 SkillPath = "skills" },
-    @{ Name = "ui-ux-pro-max-skill";  Url = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"; UpstreamUrl = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"; SkillPath = ".claude/skills" }
+    @{ Name = "ui-ux-pro-max-skill";  Url = "https://github.com/18schwarz/ui-ux-pro-max-skill-sch.git"; UpstreamUrl = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"; SkillPath = ".claude/skills" }
 )
 
 # Pemetaan lengkap 179 Skill Unik untuk Sinkronisasi & Backup
@@ -224,16 +224,16 @@ $SKILL_MAP = @{
         upstream_repo        = "https://github.com/INK-Q/agy-fast.git"
         local_skill_prefixes = @()
         local_plugin_path    = "agy-fast"
-        backup_repo          = ""
-        backup_branch        = "main"
+        backup_repo          = "https://github.com/18schwarz/agy-fast-sch.git"
+        backup_branch        = "backup-lokal"
     }
     'ui-ux-pro-max-skill' = @{
         upstream_repo        = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
         upstream_skill_path  = ".claude/skills"
         local_skill_prefixes = @("banner-design", "brand", "design", "design-system",
                                   "slides", "ui-styling", "ui-ux-pro-max")
-        backup_repo          = ""
-        backup_branch        = "main"
+        backup_repo          = "https://github.com/18schwarz/ui-ux-pro-max-skill-sch.git"
+        backup_branch        = "backup-lokal"
     }
 }
 

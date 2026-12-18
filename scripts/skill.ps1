@@ -82,10 +82,11 @@ $REMOTE_REPOS = @(
     @{ Name = "rtk";                  Url = "https://github.com/18schwarz/rtk-sch.git";                  UpstreamUrl = "https://github.com/rtk-ai/rtk.git";                     SkillPath = ".claude/skills" },
     @{ Name = "security-audit-skill"; Url = "https://github.com/18schwarz/security-audit-skill.git";     UpstreamUrl = "https://github.com/cloudflare/security-audit-skill.git";SkillPath = "skills" },
     @{ Name = "superpowers";          Url = "https://github.com/18schwarz/superpowers-sch.git";          UpstreamUrl = "https://github.com/obra/superpowers.git";               SkillPath = "skills" },
-    @{ Name = "artemis";              Url = "https://github.com/18schwarz/artemis-sch.git";              UpstreamUrl = "https://github.com/google/artemis.git";                 SkillPath = "skills" }
+    @{ Name = "artemis";              Url = "https://github.com/18schwarz/artemis-sch.git";              UpstreamUrl = "https://github.com/google/artemis.git";                 SkillPath = "skills" },
+    @{ Name = "ui-ux-pro-max-skill";  Url = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"; UpstreamUrl = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"; SkillPath = ".claude/skills" }
 )
 
-# Pemetaan lengkap 172 Skill Unik untuk Sinkronisasi & Backup
+# Pemetaan lengkap 179 Skill Unik untuk Sinkronisasi & Backup
 $SKILL_MAP = @{
     caveman = @{
         upstream_repo        = "https://github.com/JuliusBrussee/caveman.git"
@@ -226,6 +227,14 @@ $SKILL_MAP = @{
         backup_repo          = ""
         backup_branch        = "main"
     }
+    'ui-ux-pro-max-skill' = @{
+        upstream_repo        = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
+        upstream_skill_path  = ".claude/skills"
+        local_skill_prefixes = @("banner-design", "brand", "design", "design-system",
+                                  "slides", "ui-styling", "ui-ux-pro-max")
+        backup_repo          = ""
+        backup_branch        = "main"
+    }
 }
 
 # ==============================================================================
@@ -243,7 +252,8 @@ $SKILL_PACKAGES = @(
     @{ Id = 9;  Key = "security-audit-skill"; Name = "Security Audit & Pen-Testing";Count = 1; Desc = "Audit Keamanan OWASP, Inspeksi API";            Repos = @("security-audit-skill") },
     @{ Id = 10; Key = "superpowers";          Name = "Superpowers Workflow";       Count = 15; Desc = "Metodologi Agen, Spec-First, Sub-Agent Paralel"; Repos = @("superpowers") },
     @{ Id = 11; Key = "chrome-devtools-mcp";   Name = "Chrome DevTools MCP";        Count = 8;  Desc = "Otomasi Browser, Core Web Vitals, Memory Leak";   Repos = @("chrome-devtools-mcp") },
-    @{ Id = 12; Key = "artemis";              Name = "ARTEMIS Mobile Testing";     Count = 1;  Desc = "Otomasi & Pengujian Android ADB Multimodal";     Repos = @("artemis") }
+    @{ Id = 12; Key = "artemis";              Name = "ARTEMIS Mobile Testing";     Count = 1;  Desc = "Otomasi & Pengujian Android ADB Multimodal";     Repos = @("artemis") },
+    @{ Id = 13; Key = "ui-ux-pro-max";        Name = "UI/UX Pro Max";              Count = 7;  Desc = "Design Intelligence, 80 Styles, Brand, Slides";  Repos = @("ui-ux-pro-max-skill") }
 )
 
 function Get-AvailableAgents {

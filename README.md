@@ -1,12 +1,12 @@
 # Skill Suite Sch: Universal AI Agent & Skill Suite Installer
 
-Installer dan pengelola **172 Skill Unik** serta **3 Plugin Antigravity** (`RTK`, `Superpowers`, dan `agy-fast`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
+Installer dan pengelola **179 Skill Unik** serta **3 Plugin Antigravity** (`RTK`, `Superpowers`, dan `agy-fast`) untuk **Google Antigravity, Kiro IDE, Claude Code, Windsurf, Cursor, dan VS Code / Cline** di Windows, macOS, dan Linux.
 
 [![OS: Windows](https://img.shields.io/badge/OS-Windows-0078D6?logo=windows&logoColor=white)](#1-windows-powershell)
 [![OS: macOS](https://img.shields.io/badge/OS-macOS-000000?logo=apple&logoColor=white)](#2-macos-dan-linux-bash)
 [![OS: Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)](#2-macos-dan-linux-bash)
-[![Skills: 172](https://img.shields.io/badge/Skills-172%20Unique-brightgreen)](#paket-skill-yang-tersedia-12-paket)
-[![Packages: 12 Modules](https://img.shields.io/badge/Packages-12%20Modules-blueviolet)](#paket-skill-yang-tersedia-12-paket)
+[![Skills: 179](https://img.shields.io/badge/Skills-179%20Unique-brightgreen)](#paket-skill-yang-tersedia-13-paket)
+[![Packages: 13 Modules](https://img.shields.io/badge/Packages-13%20Modules-blueviolet)](#paket-skill-yang-tersedia-13-paket)
 [![Plugins: 3](https://img.shields.io/badge/Plugins-RTK%2C%20Superpowers%20%26%20agy--fast-blue)](#plugin-ekosistem)
 
 ---
@@ -21,7 +21,7 @@ Jalankan langsung tanpa clone repositori:
 irm https://raw.githubusercontent.com/23Barajapu/skill-suite-sch/main/scripts/skill.ps1 | iex
 ```
 
-`scripts/skill.ps1` mendeteksi AI Agent yang terpasang, menampilkan pemilih target dan 12 paket skill (tekan **Enter** untuk semua default), serta mengunduh repositori skill secara otomatis ke folder sementara bila belum tersedia di lokal.
+`scripts/skill.ps1` mendeteksi AI Agent yang terpasang, menampilkan pemilih target dan 13 paket skill (tekan **Enter** untuk semua default), serta mengunduh repositori skill secara otomatis ke folder sementara bila belum tersedia di lokal.
 
 ### 2. macOS dan Linux (Bash)
 
@@ -37,7 +37,7 @@ curl -fsSL https://raw.githubusercontent.com/23Barajapu/skill-suite-sch/main/scr
 
 1. [Fitur Utama](#fitur-utama)
 2. [Target AI Agent dan Direktori Konfigurasi](#target-ai-agent-dan-direktori-konfigurasi)
-3. [Paket Skill yang Tersedia (12 Paket)](#paket-skill-yang-tersedia-12-paket)
+3. [Paket Skill yang Tersedia (13 Paket)](#paket-skill-yang-tersedia-13-paket)
 4. [Opsi dan Parameter CLI](#opsi-dan-parameter-cli)
 5. [Plugin Ekosistem](#plugin-ekosistem)
 6. [Dokumentasi Lengkap](#dokumentasi-lengkap)
@@ -70,9 +70,9 @@ Installer menyelaraskan format berkas aturan sesuai standar masing-masing target
 
 ---
 
-## Paket Skill yang Tersedia (12 Paket)
+## Paket Skill yang Tersedia (13 Paket)
 
-Seluruh **172 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke 12 paket berikut:
+Seluruh **179 Skill Unik** berasal dari 13 repositori upstream yang dipetakan ke 13 paket berikut:
 
 | No | Nama Paket | Jumlah Terpetakan | Cakupan Fungsional |
 | :---: | :--- | :---: | :--- |
@@ -88,8 +88,9 @@ Seluruh **172 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke
 | **10** | **Superpowers Workflow** | 15 | Brainstorming, penulisan rencana, TDD, git worktree, dan orkestrasi sub-agen paralel. |
 | **11** | **Chrome DevTools MCP** | 8 | Otomasi dan inspeksi browser via Chrome DevTools MCP, audit a11y, LCP, dan memory leak. |
 | **12** | **ARTEMIS Mobile Testing** | 1 | Pengujian otomatis Android, eksplorasi UI lintas aplikasi, Logcat, dan kontrol ADB. |
+| **13** | **UI/UX Pro Max** | 7 | Design intelligence (80 styles, 194 palet, 74 font pairing, 141 pedoman UX), brand, design system, slides, banner, dan UI styling. |
 
-> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **172 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori).
+> **Catatan jumlah**: Pemetaan global terverifikasi berjumlah **179 skill unik** (beberapa modul upstream berbagi nama skill atau alias direktori).
 
 ---
 
@@ -101,7 +102,7 @@ Seluruh **172 Skill Unik** berasal dari 12 repositori upstream yang dipetakan ke
 | :--- | :--- |
 | *(tanpa argumen)* | Mode interaktif: deteksi AI Agent otomatis dan pemilihan paket (Enter untuk default). |
 | `-Target <all\|1,2\|nama>` | Menentukan target pemasangan (`antigravity`, `kiro`, `claude`, `windsurf`, `cursor`, `vscode`, `all`, atau nomor `1`-`6`). |
-| `-Package <all\|1,12>` | Menentukan paket skill yang dipasang (contoh: `1,6,10` atau `all`). |
+| `-Package <all\|1,13>` | Menentukan paket skill yang dipasang (contoh: `1,6,10` atau `all`). |
 | `-NonInteractive` / `-Yes` / `-Y` | Menjalankan instalasi tanpa prompt konfirmasi interaktif. |
 | `-Force` | Menimpa berkas skill dan plugin yang sudah ada dengan versi terbaru. |
 | `-CloneLocal` | Mengkloning repositori skill terpilih ke direktori workspace lokal sebelum pemasangan. |

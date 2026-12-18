@@ -98,6 +98,7 @@ declare -a REPOS=(
     "security-audit-skill|https://github.com/18schwarz/security-audit-skill.git|https://github.com/cloudflare/security-audit-skill.git|skills"
     "superpowers|https://github.com/18schwarz/superpowers-sch.git|https://github.com/obra/superpowers.git|skills"
     "artemis|https://github.com/18schwarz/artemis-sch.git|https://github.com/google/artemis.git|skills"
+    "ui-ux-pro-max-skill|https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git|https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git|.claude/skills"
 )
 
 clone_with_fallback() {

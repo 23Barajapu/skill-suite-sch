@@ -1,6 +1,6 @@
 # Katalog Lengkap Skill & Plugin Antigravity
 
-> Dokumentasi resmi dan panduan referensi seluruh **168 Skill Unik** serta **2 Plugin Antigravity** yang terpasang secara global di Google Antigravity (`~/.gemini/config/`), Kiro IDE, Claude Code, Cursor, Windsurf, dan VS Code / Cline.
+> Dokumentasi resmi dan panduan referensi seluruh **179 Skill Unik** serta **3 Plugin Antigravity** yang terpasang secara global di Google Antigravity (`~/.gemini/config/`), Kiro IDE, Claude Code, Cursor, Windsurf, dan VS Code / Cline.
 
 ---
 
@@ -9,6 +9,7 @@
 2. [Plugin Antigravity](#plugin-antigravity)
    - [1. RTK Plugin (CLI Proxy & Token Optimizer)](#1-rtk-plugin-cli-proxy--token-optimizer)
    - [2. Superpowers Plugin (Agentic Workflow Methodology)](#2-superpowers-plugin-agentic-workflow-methodology)
+   - [3. agy-fast Plugin (MCP Accelerator)](#3-agy-fast-plugin-mcp-accelerator)
 3. [Katalog Skill Berdasarkan Kategori](#katalog-skill-berdasarkan-kategori)
    - [Paket 1: Anti-Slop (7 Skill)](#paket-1-anti-slop-7-skill)
    - [Paket 2: Caveman, Token Efficiency & Observability (26 Skill)](#paket-2-caveman-token-efficiency--observability-26-skill)
@@ -22,6 +23,7 @@
    - [Paket 10: Superpowers Agentic Workflow (15 Skill)](#paket-10-superpowers-agentic-workflow-15-skill)
    - [Paket 11: Chrome DevTools & Browser Automation (8 Skill)](#paket-11-chrome-devtools--browser-automation-8-skill)
    - [Paket 12: Mobile Automation & Testing - ARTEMIS (1 Skill)](#paket-12-mobile-automation--testing---artemis-1-skill)
+   - [Paket 13: UI/UX Pro Max (7 Skill)](#paket-13-uiux-pro-max-7-skill)
 4. [Cara Kerja & Panduan Penggunaan Skill](#cara-kerja--panduan-penggunaan-skill)
 
 ---
@@ -60,6 +62,12 @@ Seluruh skill dan plugin pada dokumen ini dipasang pada direktori konfigurasi gl
 - **File Konfigurasi**: `plugin.json` (versi 7.0.1)
 - **Status Operasional**: **Aktif Otomatis**
 - **Mekanisme**: Memandu agen menerapkan disiplin rekayasa perangkat lunak modern: brainstorming terstruktur, *spec-driven development*, TDD ketat, sub-agen mandiri, dan verifikasi empiris sebelum mengklaim pekerjaan selesai.
+
+### 3. agy-fast Plugin (MCP Accelerator)
+- **Lokasi Direktori**: `~/.gemini/config/plugins/agy-fast/`
+- **Sumber Upstream**: `INK-Q/agy-fast` (membutuhkan Node.js >= 20)
+- **Status Operasional**: **Aktif Otomatis**
+- **Mekanisme**: Plugin akselerator MCP untuk *batched search* (`batch_search`), pembacaan kode berbasis simbol/slice (`quick_outline`, `read_slices`), edit multi-hunk atomik (`apply_edits`), eksekusi check paralel (`run_checks`), dan *session snapshot* pada `SessionStart`.
 
 ---
 
@@ -342,6 +350,22 @@ Framework multimodal resmi dari tim Google (`google/artemis`) untuk otomatisasi 
 
 ---
 
+### Paket 13: UI/UX Pro Max (7 Skill)
+
+Koleksi *design intelligence* dari `nextlevelbuilder/ui-ux-pro-max-skill` untuk riset gaya UI (80 gaya, 194 palet produk, 74 font pairing, 141 pedoman UX), sistem desain berbasis token, identitas merek, presentasi HTML, banner, dan styling antarmuka.
+
+| Skill | Apa yang Dilakukan | Kapan Digunakan |
+| :--- | :--- | :--- |
+| `banner-design` | Merancang banner multi-format untuk media sosial, iklan, hero website, aset kreatif, dan cetak dalam berbagai gaya visual. | Digunakan saat membuat atau mendesain banner promosi, hero website, atau materi visual kampanye. |
+| `brand` | Mengelola suara merek (*brand voice*), identitas visual, kerangka pesan, aset, dan konsistensi gaya. | Digunakan saat menyusun konten bermerek, *style guide*, atau meninjau konsistensi identitas visual. |
+| `design` | Skill desain komprehensif mencakup identitas merek, token desain, pembuatan logo, CIP, presentasi, banner, ikon SVG, dan foto sosial. | Digunakan untuk kebutuhan desain kreatif menyeluruh dari konsep merek hingga aset visual siap pakai. |
+| `design-system` | Arsitektur token tiga lapis (*primitive*, *semantic*, *component*), variabel CSS, skala tipografi/spasi, spesifikasi komponen, dan slide. | Digunakan saat membangun atau merapikan sistem desain sistematis beserta token dan komponennya. |
+| `slides` | Membuat presentasi HTML strategis menggunakan Chart.js, token desain, layout responsif, dan formula copywriting slide. | Digunakan saat menyusun *pitch deck* atau presentasi HTML interaktif berbasis data. |
+| `ui-styling` | Membangun antarmuka aksesibel dengan komponen shadcn/ui (Radix + Tailwind CSS), tema, dark mode, dan desain visual berbasis canvas. | Digunakan saat mengimplementasikan UI dengan Tailwind/shadcn/ui, theming, dan tata letak responsif. |
+| `ui-ux-pro-max` | Mesin *design intelligence* lokal (`search.py`) untuk mencari gaya UI, palet warna industri, pasangan font, pedoman UX, ikon, dan stack. | Digunakan saat merancang halaman/komponen baru, memilih arah visual, warna, tipografi, atau audit UX. |
+
+---
+
 ## Cara Kerja & Panduan Penggunaan Skill
 
 ### 1. Pemanggilan Otomatis oleh Model (*Model-Invoked*)
@@ -360,4 +384,4 @@ Anda juga dapat secara langsung menyebutkan nama skill dalam pesan Anda:
 - *Contoh*: `"Gunakan skill artemis untuk mendiagnosis crash dan memeriksa Logcat perangkat Android."`
 
 ---
-*Dokumen ini memetakan seluruh 168 skill unik terpasang di ekosistem Google Antigravity dan multi-agent.*
+*Dokumen ini memetakan seluruh 179 skill unik terpasang di ekosistem Google Antigravity dan multi-agent.*

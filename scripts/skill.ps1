@@ -532,6 +532,17 @@ function Get-LocalSources([string]$BaseDir) {
     return @()
 }
 
+function Get-LocalSkillInventory([string]$BaseDir) {
+    $byRepo = @{}
+    $all = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($s in @(Get-LocalSources -BaseDir $BaseDir)) {
+        $names = @(Get-ChildItem -Path $s.Path -Filter "SKILL.md" -Recurse -File | ForEach-Object { $_.Directory.Name })
+        $byRepo[$s.Repo] = $names
+        foreach ($n in $names) { [void]$all.Add($n) }
+    }
+    return [PSCustomObject]@{ ByRepo = $byRepo; All = $all }
+}
+
 function Install-AntigravityPlugins {
     param(
         [string]$SourceDir = "",
@@ -700,10 +711,16 @@ function Run-Install {
             Write-Host "  $mark $($ag.Id). $($ag.Name.PadRight(23)) $status" -ForegroundColor $color
         }
         Write-Host "`n  [A] Pasang ke SEMUA yang terdeteksi (Default)" -ForegroundColor Yellow
-        Write-Host "Pilih target [A atau nomor, contoh: 1,2] (Tekan Enter untuk Default [A]): " -NoNewline -ForegroundColor Cyan
+        Write-Host "  [Q] Batal / Keluar" -ForegroundColor DarkGray
+        Write-Host "Pilih target [A, Q, atau nomor, contoh: 1,2] (Enter = Default [A]): " -NoNewline -ForegroundColor Cyan
         $tInput = ""
         try { $tInput = Read-Host } catch { $tInput = "A" }
         if ([string]::IsNullOrWhiteSpace($tInput)) { $tInput = "A" }
+
+        if ($tInput -match '^(?i)(q|quit|c|cancel|exit)$') {
+            Write-Warn "Instalasi dibatalkan oleh pengguna."
+            return
+        }
 
         if ($tInput -match '^(?i)a$') {
             $selectedAgents = $detectedAgents
@@ -731,18 +748,42 @@ function Run-Install {
             if ($match) { $selectedPackages += $match }
         }
     } elseif (-not $NonInteractive) {
+        $inv = Get-LocalSkillInventory -BaseDir $WORKSPACE_DIR
+        $pkgCounts = @{}
+        $totalSkillDisplay = 0
+        foreach ($pkg in $SKILL_PACKAGES) {
+            $c = $pkg.Count
+            $matchedNames = @()
+            foreach ($r in $pkg.Repos) {
+                if ($inv.ByRepo.ContainsKey($r)) { $matchedNames += $inv.ByRepo[$r] }
+            }
+            if ($matchedNames.Count -gt 0) {
+                $c = @($matchedNames | Select-Object -Unique).Count
+            }
+            $pkgCounts[$pkg.Key] = $c
+            $totalSkillDisplay += $c
+        }
+        if ($inv.All.Count -gt 0) { $totalSkillDisplay = $inv.All.Count }
+
         Write-Host "`n======================================================" -ForegroundColor Cyan
         Write-Host " [2/2] PEMILIHAN PAKET SKILL YANG INGIN DIPASANG     " -ForegroundColor Cyan
         Write-Host "======================================================" -ForegroundColor Cyan
-        Write-Host "  [A] SEMUA 168 Skill Unik (12 Paket Lengkap) [Default]`n  ----------------------------------------------------" -ForegroundColor Yellow
+        Write-Host "  [A] SEMUA $totalSkillDisplay Skill Unik ($($SKILL_PACKAGES.Count) Paket Lengkap) [Default]`n  ----------------------------------------------------" -ForegroundColor Yellow
         foreach ($pkg in $SKILL_PACKAGES) {
             $num = $pkg.Id.ToString().PadLeft(2)
-            Write-Host "  [$num] $($pkg.Name.PadRight(28)) ($($pkg.Count) Skill - $($pkg.Desc))" -ForegroundColor Gray
+            $c = $pkgCounts[$pkg.Key]
+            Write-Host "  [$num] $($pkg.Name.PadRight(28)) ($c Skill - $($pkg.Desc))" -ForegroundColor Gray
         }
-        Write-Host "`nPilih paket [A atau nomor, contoh: 1,8,12] (Tekan Enter untuk Default [A]): " -NoNewline -ForegroundColor Cyan
+        Write-Host "  [Q] Batal / Keluar" -ForegroundColor DarkGray
+        Write-Host "`nPilih paket [A, Q, atau nomor, contoh: 1,8,12] (Enter = Default [A]): " -NoNewline -ForegroundColor Cyan
         $pInput = ""
         try { $pInput = Read-Host } catch { $pInput = "A" }
         if ([string]::IsNullOrWhiteSpace($pInput)) { $pInput = "A" }
+
+        if ($pInput -match '^(?i)(q|quit|c|cancel|exit)$') {
+            Write-Warn "Instalasi dibatalkan oleh pengguna."
+            return
+        }
 
         if ($pInput -match '^(?i)a$') {
             $selectedPackages = $SKILL_PACKAGES
@@ -909,10 +950,15 @@ function Run-Check {
     }
 
     Write-Step "Mengecek pemetaan skill di direktori global Antigravity..."
-    $allPrefixes = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
-    foreach ($entry in $SKILL_MAP.Values) {
-        if ($entry.local_skill_prefixes) {
-            foreach ($p in $entry.local_skill_prefixes) { [void]$allPrefixes.Add($p) }
+    $inv = Get-LocalSkillInventory -BaseDir $WORKSPACE_DIR
+    $allPrefixes = $inv.All
+    $sourceLabel = "repo lokal"
+    if ($allPrefixes.Count -eq 0) {
+        $sourceLabel = "`$SKILL_MAP (fallback)"
+        foreach ($entry in $SKILL_MAP.Values) {
+            if ($entry.local_skill_prefixes) {
+                foreach ($p in $entry.local_skill_prefixes) { [void]$allPrefixes.Add($p) }
+            }
         }
     }
 
@@ -920,11 +966,11 @@ function Run-Check {
         $globalList = @(Get-ChildItem -Path $LOCAL_SKILLS_DIR -Directory | Select-Object -ExpandProperty Name)
         $unmappedSkills = @($globalList | Where-Object { -not $allPrefixes.Contains($_) })
         Write-Info "Total skill terpasang di global: $($globalList.Count)"
-        Write-Info "Total prefix terdaftar: $($allPrefixes.Count)"
+        Write-Info "Total skill terdeteksi ($sourceLabel): $($allPrefixes.Count)"
         if ($unmappedSkills.Count -gt 0) {
             Write-Warn "Skill global belum terpetakan ($($unmappedSkills.Count)): $($unmappedSkills -join ', ')"
         } else {
-            Write-Ok "Semua skill global ($($globalList.Count) skill) 100% terpetakan di `$SKILL_MAP."
+            Write-Ok "Semua skill global ($($globalList.Count) skill) 100% terdeteksi & cocok dengan $sourceLabel."
         }
     }
 
